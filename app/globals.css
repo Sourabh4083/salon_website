@@ -1,24 +1,22 @@
 @import "tailwindcss";
 
 /* ---------- Design tokens ----------
-   "Editorial boutique": ivory paper, navy ink, one muted gold. Hairline
-   rules and near-square corners. Content stays flat and quiet; the depth
-   comes from the living background behind it (see the Ambience section)
-   and from motion (see the Motion section). */
+   Shop-sign style: the logo's royal blue, red and black on white, wide heavy
+   headings, round buttons, and photos in arches taken from the patterned
+   wallpaper in the salon. */
 :root {
-  --bg: #f7f3ec;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --ink: #14233b;
-  --muted: #6b6558;
-  --line: #ded6c8;
+  --ink: #111318;
+  --muted: #5a6070;
+  --line: #d5d9e4;
 
-  --brand: #14233b;
-  /* Decorative gold: rules and marks only, never small text on white. */
-  --brand-2: #a8843f;
-  --brand-ink: #1f3a63;
-  /* Darker gold that passes contrast for labels and badges. */
-  --accent: #8a6a2b;
-  --success: #2f6b4f;
+  --brand: #0b2a8f;
+  --brand-2: #0b2a8f;
+  --brand-ink: #0b2a8f;
+  --accent: #0b2a8f;
+  --danger: #c40a12;
+  --success: #1f6b45;
 }
 
 @theme inline {
@@ -31,30 +29,32 @@
   --color-brand-2: var(--brand-2);
   --color-brand-ink: var(--brand-ink);
   --color-accent: var(--accent);
+  --color-danger: var(--danger);
   --color-success: var(--success);
+  /* Pale blue behind photos, panels and unselected buttons. */
+  --color-tint: #e8edfb;
 
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 
-  /* Near-square corners everywhere. */
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
+  --radius-sm: 14px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
 
-  /* Neutrals are warmed to sit on ivory instead of the default cool greys. */
-  --color-slate-50: #faf7f1;
-  --color-slate-100: #f0ebe1;
-  --color-slate-200: #e4dccd;
-  --color-slate-300: #cfc5b2;
-  --color-slate-400: #a39a88;
-  --color-slate-500: #857c6c;
-  --color-slate-600: #6b6558;
-  --color-slate-700: #4a463d;
-  --color-slate-800: #2b2a26;
-  --color-slate-900: #1c1b19;
+  /* Neutrals lean blue to sit with the brand colour. */
+  --color-slate-50: #f4f6fd;
+  --color-slate-100: #e8edfb;
+  --color-slate-200: #cfd6ea;
+  --color-slate-300: #aab4d6;
+  --color-slate-400: #7d8495;
+  --color-slate-500: #666d7d;
+  --color-slate-600: #5a6070;
+  --color-slate-700: #474c59;
+  --color-slate-800: #2a2e38;
+  --color-slate-900: #111318;
 }
 
 html {
@@ -68,57 +68,69 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Outside any layer on purpose, so page-level weight classes cannot undo it. */
 h1,
-h2,
+h2 {
+  font-weight: 900;
+  font-stretch: 114%;
+  letter-spacing: -0.015em;
+}
 h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-stretch: 106%;
 }
 
 ::selection {
-  background: rgba(168, 132, 63, 0.3);
+  background: rgba(11, 42, 143, 0.2);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-2);
+  outline: 3px solid #5d78cf;
   outline-offset: 2px;
 }
 
 /* ---------- Reusable pieces ---------- */
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1240px] px-5;
   }
 
-  /* Serif for things that are not headings: product names, the wordmark. */
+  /* The wide, heavy face for things that are not headings: prices, totals. */
   .display {
-    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 112%;
     letter-spacing: -0.01em;
   }
 
-  /* Small letter-spaced label above headings and on product cards. */
-  .eyebrow {
-    @apply text-[11px] font-semibold uppercase text-accent;
-    letter-spacing: 0.18em;
+  .h-page {
+    @apply text-[clamp(36px,4.6vw,62px)] leading-[1.02];
+  }
+  .h-section {
+    @apply text-[clamp(32px,4vw,52px)] leading-[1.05];
   }
 
-  /* Short gold rule used under section headings. */
-  .rule {
-    @apply block h-px w-12 bg-brand-2;
+  /* Small label above values and lists. */
+  .eyebrow {
+    @apply text-sm font-bold text-accent;
   }
 
   .card {
-    @apply rounded-sm border border-line bg-surface;
-    /* A soft lift, so panels sit above the background instead of on it. */
-    box-shadow: 0 24px 48px -36px rgba(20, 35, 59, 0.28);
+    @apply rounded-3xl border border-line bg-surface;
   }
 
-  /* Frosted backing for the sticky header. It is a separate layer because a
-     backdrop filter on the header itself would trap the fixed mobile menu. */
-  .glass {
-    background: rgba(247, 243, 236, 0.78);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    backdrop-filter: blur(16px) saturate(1.4);
+  /* Pale panel: order summaries and similar. */
+  .panel {
+    @apply rounded-3xl bg-tint;
+  }
+
+  /* Photo shape borrowed from the salon wallpaper. */
+  .arch {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+  }
+  /* Drops the white background of a product photo onto the pale panel. */
+  .cutout {
+    mix-blend-mode: multiply;
   }
 
   .card-hover {
@@ -129,31 +141,47 @@ h3 {
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-ink bg-ink px-5 py-3 text-sm font-semibold tracking-wide text-white transition duration-200 active:scale-[0.98] hover:bg-brand-ink disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-2 border-brand bg-brand text-white hover:border-[#081f6b] hover:bg-[#081f6b];
   }
 
   .btn-dark {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-ink bg-ink px-5 py-3 text-sm font-semibold tracking-wide text-white transition duration-200 active:scale-[0.98] hover:bg-brand-ink disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-2 border-ink bg-ink text-white hover:border-brand hover:bg-brand;
   }
 
   .btn-outline {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-ink bg-transparent px-5 py-3 text-sm font-semibold tracking-wide text-ink transition duration-200 active:scale-[0.98] hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white;
   }
 
   .btn-ghost {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide text-ink underline-offset-4 transition duration-200 active:scale-[0.98] hover:underline disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 text-ink underline-offset-4 hover:underline;
+  }
+
+  /* For the blue bands. */
+  .btn-light {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-2 border-white bg-white text-brand hover:bg-tint;
+  }
+  .btn-light-outline {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border-2 border-white text-white hover:bg-white hover:text-brand;
+  }
+
+  /* Category and filter buttons; the chosen one has aria-pressed="true". */
+  .chip {
+    @apply min-h-11 rounded-full bg-tint px-4 py-2 text-base font-bold text-ink transition-colors hover:bg-slate-200;
+  }
+  .chip[aria-pressed="true"] {
+    @apply bg-brand text-white;
   }
 
   /* Underlined text link. */
   .link {
-    @apply font-semibold text-ink underline decoration-brand-2 decoration-1 underline-offset-4 transition-colors hover:text-brand-ink;
+    @apply font-semibold text-brand underline decoration-1 underline-offset-4 transition-colors hover:text-danger;
   }
 
-  /* Main navigation link: a gold rule draws in from the left on hover. */
+  /* Main navigation link: a blue rule draws in from the left on hover. */
   .nav-link {
     position: relative;
   }
@@ -161,7 +189,7 @@ h3 {
     content: "";
     position: absolute;
     inset: auto 0 0 0;
-    height: 1px;
+    height: 3px;
     background: var(--brand-2);
     transform: scaleX(0);
     transform-origin: left;
@@ -172,17 +200,21 @@ h3 {
     transform: scaleX(1);
   }
 
-  /* Footer link: brightens and nudges right on hover. */
+  /* Footer link: brightens on hover. */
   .footer-link {
-    @apply inline-block transition duration-200 hover:translate-x-1 hover:text-white;
+    @apply inline-block py-1.5 transition-colors hover:text-white;
   }
 
   .input {
-    @apply w-full rounded-sm border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-ink focus:outline-none;
+    @apply w-full rounded-sm border-2 border-slate-400 bg-surface px-4 py-3 text-base text-ink placeholder:text-slate-500 transition-colors focus:border-brand focus:outline-none;
+  }
+
+  select.input {
+    @apply h-[52px];
   }
 
   .label {
-    @apply mb-1.5 block text-sm font-medium text-slate-700;
+    @apply mb-1.5 block text-base font-bold text-ink;
   }
   /* Required field: small red asterisk after the label text. The alt text
      after "/" keeps screen readers from reading "star"; the input itself
@@ -194,115 +226,8 @@ h3 {
   }
 
   .pill {
-    @apply inline-flex items-center gap-1 rounded-sm px-2 py-1 text-[11px] font-semibold uppercase;
-    letter-spacing: 0.08em;
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold;
   }
-
-  /* Add-to-cart bar on product cards: slides in on hover where hover
-     exists, and is simply always there on touch screens. */
-  @media (hover: hover) {
-    .quick-add {
-      opacity: 0;
-      transform: translateY(100%);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .group:hover .quick-add,
-    .group:focus-within .quick-add {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
-/* ---------- Ambience ----------
-   The page background, drawn by components/Ambience.jsx. Everything here is
-   fixed behind the content and never takes a click. */
-.ambience {
-  position: fixed;
-  inset: 0 0 auto 0;
-  /* The tallest the viewport gets, so no gap opens when a phone's address
-     bar slides away. */
-  height: 100vh;
-  height: 100lvh;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background: linear-gradient(180deg, #fcfaf5 0%, var(--bg) 45%, #f0e8da 100%);
-}
-
-/* Large pools of champagne, navy and pearl light that drift very slowly. */
-.ambience-glow {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-.ambience-glow-1 {
-  top: -28vmax;
-  right: -22vmax;
-  width: 78vmax;
-  height: 78vmax;
-  background: radial-gradient(closest-side, rgba(214, 178, 110, 0.36), rgba(214, 178, 110, 0));
-  animation: drift-1 28s ease-in-out infinite alternate;
-}
-.ambience-glow-2 {
-  bottom: -32vmax;
-  left: -26vmax;
-  width: 82vmax;
-  height: 82vmax;
-  background: radial-gradient(closest-side, rgba(31, 58, 99, 0.15), rgba(31, 58, 99, 0));
-  animation: drift-2 34s ease-in-out infinite alternate;
-}
-.ambience-glow-3 {
-  top: 30%;
-  left: 22%;
-  width: 52vmax;
-  height: 52vmax;
-  background: radial-gradient(closest-side, rgba(236, 211, 168, 0.3), rgba(236, 211, 168, 0));
-  animation: drift-3 40s ease-in-out infinite alternate;
-}
-
-@keyframes drift-1 {
-  to {
-    transform: translate3d(-9vmax, 7vmax, 0) scale(1.12);
-  }
-}
-@keyframes drift-2 {
-  to {
-    transform: translate3d(11vmax, -8vmax, 0) scale(1.08);
-  }
-}
-@keyframes drift-3 {
-  to {
-    transform: translate3d(-12vmax, -9vmax, 0) scale(0.9);
-  }
-}
-
-/* Pool of warm light that follows the pointer. */
-.ambience-spot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(22rem, 52vmax, 46rem);
-  height: clamp(22rem, 52vmax, 46rem);
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 250, 238, 0.95),
-    rgba(226, 192, 128, 0.2) 48%,
-    rgba(226, 192, 128, 0)
-  );
-  /* Parked top right until the script places it. */
-  transform: translate3d(70vw, 30vh, 0) translate(-50%, -50%);
-  will-change: transform;
-}
-
-/* Paper grain, so the gradients never look like plain screen colour. */
-.ambience-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------- Motion ---------- */
@@ -354,48 +279,6 @@ h3 {
   transform: none;
 }
 
-/* Hero photos: cross-fade, with a slow settle on the one coming in. */
-.hero-slide {
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.8s ease, transform 5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero-slide.is-active {
-  opacity: 1;
-  transform: none;
-}
-
-/* The logo badge on the hero drifts gently. */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(1deg);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* components/Marquee.jsx: the track holds the list twice, so -50% is one loop. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 36s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 /* Ring that pulses out from the WhatsApp button. */
 @keyframes pulse-ring {
   from {
@@ -418,25 +301,18 @@ h3 {
   }
   .animate-fade-up,
   .animate-fade-in,
-  .animate-float,
-  .animate-pulse-ring,
-  .marquee-track,
-  .ambience-glow {
+  .animate-pulse-ring {
     animation: none;
   }
   .animate-pulse-ring {
     opacity: 0;
   }
-  .reveal,
-  .hero-slide {
+  .reveal {
     transform: none;
     transition: none;
   }
   .reveal {
     opacity: 1;
-  }
-  .quick-add {
-    transition: none;
   }
 }
 

@@ -11,9 +11,7 @@ export default function PolicyPage({ title, intro, updated, sections, current })
   return (
     <main className="container-x grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_280px] lg:gap-20">
       <article className="max-w-2xl">
-        <p className="eyebrow animate-fade-up">Policies</p>
-        <h1 className="mt-3 text-4xl font-medium leading-tight sm:text-5xl animate-fade-up delay-100">{title}</h1>
-        <span className="rule mt-6" />
+        <h1 className="h-page">{title}</h1>
         {intro && <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
 
         {sections.map((section) => (
@@ -37,7 +35,7 @@ export default function PolicyPage({ title, intro, updated, sections, current })
         <p className="mt-12 border-t border-line pt-5 text-sm text-muted">Last updated: {updated}</p>
       </article>
 
-      <aside className="h-fit space-y-6 lg:sticky lg:top-40">
+      <aside className="h-fit space-y-6 lg:sticky lg:top-24">
         <nav className="card p-6" aria-label="Policies">
           <p className="eyebrow">Policies</p>
           <ul className="mt-3 divide-y divide-line text-sm">

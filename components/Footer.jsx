@@ -1,31 +1,21 @@
 import Link from "next/link";
 import { site, policies, whatsappLink, phoneLink } from "@/lib/site";
-import { LogoBadge } from "@/components/Logo";
 
 export default function Footer({ categories = [], user = null }) {
   const wa = whatsappLink(`Hello ${site.wordmark}, I have a question.`);
-  const tel = phoneLink();
-  const hasVisit = site.address || site.hours.length > 0 || tel || wa;
+  const hasVisit = site.address || site.hours.length > 0 || site.phone || wa;
+  const title = "mb-2 text-[17px] text-white";
 
   return (
-    <footer className="mt-24 bg-ink text-white">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <footer className="bg-ink text-[#d3d6de]">
+      <div className="container-x grid gap-x-10 gap-y-8 pb-7 pt-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" className="inline-block">
-            <LogoBadge className="h-auto w-28 transition-transform duration-500 hover:-rotate-3 hover:scale-105" />
-          </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
-            Wig shampoo, adhesives, caps and care products, with fitting and styling at our salon.
-          </p>
-        </div>
-
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-2">Shop</p>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+          <h2 className={title}>Shop</h2>
+          <ul>
             <li><Link href="/#products" className="footer-link">All products</Link></li>
             {categories.slice(0, 6).map((c) => (
               <li key={c}>
-                <Link href={`/?category=${encodeURIComponent(c)}#products`} className="footer-link">
+                <Link href={`/?category=${encodeURIComponent(c)}#products`} className="footer-link first-letter:uppercase">
                   {c}
                 </Link>
               </li>
@@ -34,11 +24,10 @@ export default function Footer({ categories = [], user = null }) {
         </div>
 
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-2">Help</p>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+          <h2 className={title}>Help</h2>
+          <ul>
             <li><Link href="/salon" className="footer-link">Salon services</Link></li>
             <li><Link href="/my-orders" className="footer-link">Track an order</Link></li>
-            <li><Link href="/cart" className="footer-link">Cart</Link></li>
             {/* Sign-in and sign-up links only make sense for guests. */}
             {!user && (
               <>
@@ -49,65 +38,44 @@ export default function Footer({ categories = [], user = null }) {
           </ul>
         </div>
 
+        <nav aria-label="Policies">
+          <h2 className={title}>Policies</h2>
+          <ul>
+            {policies.map((p) => (
+              <li key={p.href}><Link href={p.href} className="footer-link">{p.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+
         {hasVisit && (
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-2">Visit us</p>
-            <div className="mt-4 space-y-3 text-sm text-white/75">
-              {site.address && (
-                <p className="whitespace-pre-line leading-relaxed">
-                  {site.address}
-                  {site.mapUrl && (
-                    <>
-                      <br />
-                      <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">
-                        Open in Maps
-                      </a>
-                    </>
-                  )}
-                </p>
+            <h2 className={title}>Visit us</h2>
+            {site.address && <p className="whitespace-pre-line py-1.5">{site.address}</p>}
+            {site.hours.map((h) => (
+              <p key={h.days} className="py-1.5">{h.days}, {h.time}</p>
+            ))}
+            <ul>
+              {site.mapUrl && (
+                <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="footer-link underline underline-offset-4">Open in Maps</a></li>
               )}
-              {site.hours.map((h) => (
-                <p key={h.days}>
-                  {h.days}: {h.time}
-                </p>
+              {[site.phone, site.altPhone].filter(Boolean).map((n) => (
+                <li key={n}><a href={phoneLink(n)} className="footer-link">{n}</a></li>
               ))}
-              {tel && (
-                <p>
-                  <a href={tel} className="footer-link">{site.phone}</a>
-                </p>
-              )}
               {wa && (
-                <p>
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">
-                    Chat on WhatsApp
-                  </a>
-                </p>
+                <li><a href={wa} target="_blank" rel="noopener noreferrer" className="footer-link">Chat on WhatsApp</a></li>
               )}
-            </div>
+              {site.instagram.map((name) => (
+                <li key={name}><a href={`https://www.instagram.com/${name}/`} target="_blank" rel="noopener noreferrer" className="footer-link">@{name}</a></li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
 
-      <div className="border-t border-white/15">
-        <nav
-          className="container-x flex flex-wrap justify-center gap-x-6 gap-y-2 pt-6 text-xs text-white/75 sm:justify-start"
-          aria-label="Policies"
-        >
-          {policies.map((p) => (
-            <Link key={p.href} href={p.href} className="underline-offset-4 transition-colors hover:text-white hover:underline">
-              {p.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/60 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {site.name}
-          </p>
-          <p>
-            GSTIN {site.gstin}
-            <span className="mx-2 text-brand-2">|</span>
-            Payments secured by Razorpay
-          </p>
+      <div className="container-x">
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-1.5 border-t border-slate-700 pb-24 pt-5 text-[15px]">
+          <p>© {new Date().getFullYear()} {site.name}</p>
+          <p>GSTIN {site.gstin}. Payments secured by Razorpay.</p>
         </div>
       </div>
     </footer>

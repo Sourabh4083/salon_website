@@ -31,9 +31,9 @@ export default function ProductActions({ product, enquiryHref = null }) {
 
   if (outOfStock) {
     return (
-      <div className="border border-line bg-surface p-5">
+      <div className="panel p-6">
         <p className="font-semibold">Currently sold out</p>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-slate-700">
           {enquiryHref
             ? "Message us and we will tell you when it is back, or suggest something similar."
             : "Please check back soon, or browse similar styles below."}
@@ -51,7 +51,7 @@ export default function ProductActions({ product, enquiryHref = null }) {
     <>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center border border-line bg-surface">
+          <div className="flex items-center overflow-hidden rounded-full border-2 border-ink">
             <button onClick={dec} className="grid h-11 w-11 place-items-center hover:bg-slate-100" aria-label="Decrease quantity">
               <Minus className="h-4 w-4" />
             </button>
@@ -61,33 +61,33 @@ export default function ProductActions({ product, enquiryHref = null }) {
               max={max}
               value={qty}
               onChange={(e) => setQty(Math.min(max, Math.max(1, Number(e.target.value) || 1)))}
-              className="h-11 w-14 border-x border-line bg-transparent text-center text-sm font-semibold focus:outline-none"
+              className="h-11 w-12 bg-transparent text-center font-extrabold"
               aria-label="Quantity"
             />
             <button onClick={inc} className="grid h-11 w-11 place-items-center hover:bg-slate-100" aria-label="Increase quantity">
               <Plus className="h-4 w-4" />
             </button>
           </div>
-          <p className="text-sm">
+          <p>
             {product.stock <= 5 ? (
-              <span className="font-semibold text-accent">Only {product.stock} left</span>
+              <span className="font-bold text-danger">Only {product.stock} left</span>
             ) : (
-              <span className="font-medium text-success">In stock</span>
+              <span className="font-bold">In stock</span>
             )}
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <button onClick={handleAdd} className="btn-primary flex-1 py-3.5 text-base">
-            Add to cart
+        <div className="flex max-w-[540px] flex-col gap-3 sm:flex-row">
+          <button onClick={handleAdd} className="btn-primary flex-1 py-3.5">
+            Add to cart, {formateCurrency(product.price * qty)}
           </button>
-          <button onClick={handleBuyNow} className="btn-outline flex-1 py-3.5 text-base">
+          <button onClick={handleBuyNow} className="btn-outline flex-1 py-3.5">
             Buy now
           </button>
         </div>
 
         {enquiryHref && (
-          <p className="text-sm text-muted">
+          <p className="text-slate-700">
             Not sure about colour or size?{" "}
             <a href={enquiryHref} target="_blank" rel="noopener noreferrer" className="link">
               Ask about this product on WhatsApp

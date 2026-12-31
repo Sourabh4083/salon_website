@@ -12,6 +12,8 @@ export default function WhatsAppFloat() {
 
   if (!href || pathname.startsWith("/admin") || pathname.startsWith("/checkout")) return null;
 
+  // The salon page has its own booking bar at the bottom.
+  if (pathname === "/salon") return null;
   // The product page has a sticky add-to-cart bar on mobile; sit above it.
   const onProduct = pathname.startsWith("/product/");
 

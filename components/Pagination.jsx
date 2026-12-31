@@ -24,7 +24,7 @@ export default function Pagination({ page, totalPages }) {
       <Link
         href={href(page - 1)}
         aria-disabled={page <= 1}
-        className={`grid h-11 w-11 place-items-center border border-line bg-white transition hover:border-brand ${
+        className={`grid h-11 w-11 place-items-center rounded-full border border-line bg-white transition hover:border-brand ${
           page <= 1 ? "pointer-events-none opacity-40" : ""
         }`}
       >
@@ -39,7 +39,7 @@ export default function Pagination({ page, totalPages }) {
             <Link
               href={href(p)}
               aria-current={p === page ? "page" : undefined}
-              className={`grid h-11 min-w-11 place-items-center px-3 text-sm font-semibold transition ${
+              className={`grid h-11 min-w-11 place-items-center rounded-full px-3 text-sm font-semibold transition ${
                 p === page
                   ? "bg-ink text-white"
                   : "border border-line bg-white hover:border-brand"
@@ -54,7 +54,7 @@ export default function Pagination({ page, totalPages }) {
       <Link
         href={href(page + 1)}
         aria-disabled={page >= totalPages}
-        className={`grid h-11 w-11 place-items-center border border-line bg-white transition hover:border-brand ${
+        className={`grid h-11 w-11 place-items-center rounded-full border border-line bg-white transition hover:border-brand ${
           page >= totalPages ? "pointer-events-none opacity-40" : ""
         }`}
       >

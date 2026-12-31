@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SUITABLE_FOR } from "@/lib/catalog";
 
@@ -23,23 +24,23 @@ export default function CatalogToolbar({ categories = [], colors = [], brands = 
     router.push(`/?${next.toString()}#products`, { scroll: false });
   };
 
-  const selectClass = "input w-auto min-h-11 py-2 pr-9 text-sm";
+  const [q, setQ] = useState(params.get("q") || "");
+  useEffect(() => setQ(params.get("q") || ""), [params]);
+
+  const selectClass = "input min-w-0 flex-[1_1_150px] rounded-full py-2.5";
 
   return (
-    <div className="flex flex-col gap-3 border-y border-line py-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-4">
       {/* Categories as one-tap chips: the first choice most customers make. */}
       {categories.length > 0 && (
-        <div className="no-scrollbar -mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Category">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Category">
           {[{ value: "", label: "All" }, ...categories.map((c) => ({ value: c, label: c }))].map((c) => {
-            const active = category === c.value.toLowerCase();
             return (
               <button
                 key={c.label}
                 onClick={() => update("category", c.value)}
-                aria-pressed={active}
-                className={`min-h-11 shrink-0 whitespace-nowrap border px-4 text-sm font-semibold transition-colors ${
-                  active ? "border-ink bg-ink text-white" : "border-line bg-surface hover:border-ink"
-                }`}
+                aria-pressed={category === c.value.toLowerCase()}
+                className="chip first-letter:uppercase"
               >
                 {c.label}
               </button>
@@ -48,7 +49,24 @@ export default function CatalogToolbar({ categories = [], colors = [], brands = 
         </div>
       )}
 
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+      <div className="flex flex-wrap gap-2">
+        <form
+          role="search"
+          className="flex-[2_1_260px]"
+          onSubmit={(e) => {
+            e.preventDefault();
+            update("q", q.trim());
+          }}
+        >
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search product or brand"
+            aria-label="Search products"
+            className="input rounded-full py-2.5"
+          />
+        </form>
         <select
           value={params.get("suitableFor") || ""}
           onChange={(e) => update("suitableFor", e.target.value)}

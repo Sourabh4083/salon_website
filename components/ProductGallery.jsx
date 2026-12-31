@@ -10,8 +10,9 @@ export default function ProductGallery({ images, title, soldOut = false }) {
 
   return (
     // min-w-0 lets the thumbnail row scroll instead of widening the page.
-    <div className="min-w-0 lg:sticky lg:top-40 lg:self-start">
-      <div className="relative aspect-square overflow-hidden bg-slate-100">
+    <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+      <div className="arch bg-tint px-[10%] pb-[6%] pt-[14%]">
+        <div className="relative aspect-square">
         {current ? (
           <Image
             key={current}
@@ -20,9 +21,12 @@ export default function ProductGallery({ images, title, soldOut = false }) {
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className={`object-cover ${soldOut ? "opacity-70 grayscale" : ""}`}
+            className={`cutout object-contain ${soldOut ? "opacity-70 grayscale" : ""}`}
           />
-        ) : null}
+        ) : (
+          <p className="grid h-full place-items-center text-muted">No photo yet</p>
+        )}
+        </div>
       </div>
 
       {images.length > 1 && (
@@ -33,11 +37,11 @@ export default function ProductGallery({ images, title, soldOut = false }) {
               onClick={() => setActive(i)}
               aria-label={`Show photo ${i + 1} of ${images.length}`}
               aria-current={i === active}
-              className={`relative aspect-square w-20 shrink-0 overflow-hidden border bg-slate-100 transition-colors ${
-                i === active ? "border-ink" : "border-transparent hover:border-line"
+              className={`relative aspect-square w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-tint transition-colors ${
+                i === active ? "border-ink" : "border-transparent hover:border-slate-300"
               }`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={src} alt="" fill sizes="80px" className="cutout object-cover" />
             </button>
           ))}
         </div>

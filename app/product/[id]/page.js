@@ -48,9 +48,9 @@ export default async function ProductDetail({ params }) {
   );
 
   return (
-    <main className="container-x pb-28 pt-6 sm:pt-10 md:pb-12">
+    <main className="container-x pb-28 pt-6 md:pb-[72px]">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1.5 text-xs text-muted" aria-label="Breadcrumb">
+      <nav className="flex items-center gap-1.5 text-[15px] text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         {product.category ? (
@@ -69,26 +69,24 @@ export default async function ProductDetail({ params }) {
 
         {/* Info */}
         <div>
-          <p className="eyebrow">
-            {[product.brand, product.category].filter(Boolean).join(" · ") || "Wig care"}
-          </p>
-          <h1 className="mt-3 text-3xl font-medium leading-tight sm:text-5xl">{product.title}</h1>
+          {product.brand && <p className="mb-2.5 font-bold text-brand">{product.brand}</p>}
+          <h1 className="h-page">{product.title}</h1>
 
           <div className="mt-5 flex flex-wrap items-baseline gap-3">
-            <p className="text-2xl font-semibold sm:text-3xl">{formateCurrency(product.price)}</p>
+            <p className="display text-[40px] leading-tight">{formateCurrency(product.price)}</p>
             {hasMrp && (
               <>
                 <p className="text-lg text-muted line-through">{formateCurrency(product.mrp)}</p>
-                <span className="pill border border-accent text-accent">
+                <span className="pill bg-tint text-brand">
                   Save {formateCurrency(product.mrp - product.price)} ({off}% off)
                 </span>
               </>
             )}
           </div>
-          <p className="mt-1 text-xs text-muted">Inclusive of {gstPercent}% GST</p>
+          <p className="mt-1 text-muted">Includes {gstPercent}% GST</p>
 
           {product.description && (
-            <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-slate-700">
+            <p className="mt-6 whitespace-pre-line max-w-[540px]">
               {product.description}
             </p>
           )}
@@ -99,24 +97,21 @@ export default async function ProductDetail({ params }) {
 
           {specs.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-xl font-medium">Details</h2>
-              <dl className="mt-3 divide-y divide-line border-y border-line text-sm">
+              <h2 className="text-[22px]">Details</h2>
+              <dl className="mt-3 divide-y divide-line border-b border-line">
                 {specs.map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-6 py-3">
                     <dt className="text-muted">{label}</dt>
-                    <dd className="text-right font-medium">{value}</dd>
+                    <dd className="text-right font-bold">{value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
           )}
 
-          <ul className="mt-8 space-y-2 text-sm text-muted">
+          <ul className="mt-8 list-disc space-y-2 pl-5 text-slate-700 marker:text-brand">
             {notes.map((note) => (
-              <li key={note} className="flex gap-3">
-                <span className="mt-2.5 h-px w-4 shrink-0 bg-brand-2" />
-                {note}
-              </li>
+              <li key={note}>{note}</li>
             ))}
           </ul>
         </div>
@@ -124,14 +119,14 @@ export default async function ProductDetail({ params }) {
 
       {/* Related */}
       {related.length > 0 && (
-        <section className="mt-20 border-t border-line pt-12">
-          <div className="flex items-end justify-between">
-            <h2 className="text-2xl font-medium sm:text-3xl">You may also like</h2>
-            <Link href="/#products" className="link text-sm">
+        <section className="mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="h-section">You may also like</h2>
+            <Link href="/#products" className="link">
               View all
             </Link>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}

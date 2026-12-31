@@ -8,7 +8,8 @@ Built with Next.js 15 (App Router), MongoDB (Mongoose), Cloudinary (photo upload
 
 | To change | Edit |
 |---|---|
-| Business name, phone, WhatsApp, address, hours, GSTIN, delivery fee, salon services, hero photos | `lib/site.js` |
+| Business name, phones, WhatsApp, Instagram, address, hours, GSTIN, delivery fee, hero photos | `lib/site.js` |
+| Salon services and prices | `lib/salonMenu.js` |
 | Shop categories (add, rename, delete) | **Admin › Categories** on the site |
 | "Suitable for" options, starter categories, product field rules | `lib/catalog.js` |
 | Colours, fonts, button and card styles | `app/globals.css` |

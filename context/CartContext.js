@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 const CartContext = createContext();
@@ -227,4 +228,13 @@ export function CartProvider({ children, initialUser = null }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
-export const useCart = () => useContext(CartContext);
+const noopSubscribe = () => () => {};
+
+// Parts of the page can hydrate after the saved cart has loaded. The server
+// always renders an empty cart, so each component starts from an empty one too
+// and switches to the real cart right after it hydrates.
+export function useCart() {
+  const cart = useContext(CartContext);
+  const isHydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  return isHydrated ? cart : { ...cart, cartItem: [], totalItem: 0 };
+}

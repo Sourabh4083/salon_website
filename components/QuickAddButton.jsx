@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
 import toast from "react-hot-toast";
 import { useCart } from "@/context/CartContext";
 
-// Full-width bar along the bottom of a product card photo.
+// Round button beside the price on a product card.
 export default function QuickAddButton({ product }) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
@@ -23,17 +22,11 @@ export default function QuickAddButton({ product }) {
     <button
       onClick={onClick}
       aria-label={`Add ${product.title} to cart`}
-      className={`quick-add absolute inset-x-0 bottom-0 flex min-h-11 items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors ${
-        added ? "bg-success" : "bg-ink/90 hover:bg-ink"
+      className={`min-h-11 rounded-full px-4 sm:px-5 text-base font-extrabold text-white transition-colors ${
+        added ? "bg-danger" : "bg-brand hover:bg-[#081f6b]"
       }`}
     >
-      {added ? (
-        <>
-          <Check className="h-4 w-4" /> Added
-        </>
-      ) : (
-        "Add to cart"
-      )}
+      {added ? "Added" : "Add"}
     </button>
   );
 }
