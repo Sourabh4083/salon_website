@@ -39,8 +39,7 @@ export default async function ProfilePage() {
   return (
     <main className="container-x py-8 sm:py-12">
       <div className="mx-auto max-w-2xl">
-        <p className="eyebrow">Account</p>
-        <h1 className="mt-2 text-3xl font-medium">My account</h1>
+        <h1 className="h-page">My account</h1>
 
         <ProfileForm initialProfile={profile} account={account} hasAddress={addresses.length > 0}>
           <AddressBook

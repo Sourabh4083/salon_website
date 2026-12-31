@@ -1,188 +1,121 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, whatsappLink, phoneLink } from "@/lib/site";
+import { salonMenu } from "@/lib/salonMenu";
 import { formateCurrency } from "@/utils/formatCurrency";
+import HeroBand from "@/components/HeroBand";
+import FactStrip from "@/components/FactStrip";
+import SalonMenu from "@/components/SalonMenu";
 import ShopGallery from "@/components/ShopGallery";
-import ShopMap from "@/components/ShopMap";
 import Reveal from "@/components/Reveal";
 
 export const metadata = {
-  title: "Unisex salon",
-  description: `Wig fitting, styling, haircuts and grooming at ${site.name}.`,
+  title: "Salon services and prices",
+  description: `Haircuts, colour, facials, waxing, nails and wig services with prices at ${site.name}, Raipur.`,
 };
 
-function ServiceRow({ service }) {
-  const wa = whatsappLink(`Hello ${site.wordmark}, I would like to book: ${service.name}.`);
-  return (
-    <li className="flex items-baseline gap-3 py-3.5 transition-[padding,background-color] duration-200 hover:bg-surface hover:px-3">
-      <span className="font-medium">{service.name}</span>
-      {service.duration && <span className="text-xs text-muted">{service.duration}</span>}
-      {/* Dotted leader, like a printed menu */}
-      <span className="mx-1 flex-1 border-b border-dotted border-slate-300" aria-hidden="true" />
-      <span className="text-sm">
-        {service.price != null ? formateCurrency(service.price) : "On request"}
-      </span>
-      {wa && (
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link text-sm"
-          aria-label={`Book ${service.name} on WhatsApp`}
-        >
-          Book
-        </a>
-      )}
-    </li>
-  );
-}
+// Looked up in the price list, so the strip can never disagree with it.
+const priceOf = (group, name) => {
+  const item = salonMenu
+    .flatMap((s) => s.groups)
+    .find((g) => g.group === group)
+    ?.items.find((i) => i.name === name);
+  return item?.price != null ? formateCurrency(item.price) : null;
+};
+
+const HIGHLIGHTS = [
+  { title: priceOf("Men's haircut and beard", "Haircut"), text: "Men's haircut" },
+  { title: priceOf("Haircut", "Basic haircut"), text: "Basic haircut" },
+  { title: priceOf("Threading", "Eyebrows"), text: "Eyebrow threading" },
+  { title: priceOf("Wigs and hair patches", "Wig servicing"), text: "Wig servicing" },
+].filter((h) => h.title);
 
 export default function SalonPage() {
-  const wa = whatsappLink(`Hello ${site.wordmark}, I would like to book a salon appointment.`);
   const tel = phoneLink();
+  const askWigs = whatsappLink(`Hello ${site.wordmark}, I would like to ask about wig services.`);
+  const servicing = priceOf("Wigs and hair patches", "Wig servicing");
 
   return (
     <main>
-      <section className="border-b border-line">
-        <div className="container-x grid items-center gap-10 py-10 md:grid-cols-2 md:gap-16 md:py-16">
-          <div>
-            <p className="eyebrow animate-fade-up">Unisex salon</p>
-            <h1 className="mt-4 text-5xl font-medium leading-[1.05] sm:text-6xl animate-fade-up delay-100">
-              Fitted, cut
-              <br />
-              <em className="font-normal">and styled.</em>
-            </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg animate-fade-up delay-200">
-              A wig looks natural when it is fitted to you. Visit us for a consultation, a
-              fitting, or simply a good haircut. Men and women are both welcome.
-            </p>
-            {(wa || tel) && (
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:*:whitespace-nowrap animate-fade-up delay-300">
-                {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-7">
-                    Book on WhatsApp
-                  </a>
-                )}
-                {tel && (
-                  <a href={tel} className="btn-outline px-7">
-                    Call {site.phone}
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
+      <HeroBand
+        title={<>Look good.<br />Know the price.</>}
+        text="Haircuts, colour, facials, waxing, nails and wig services for men and women, on the first floor at Fafadih Chowk."
+        photos={site.heroPhotos.salon}
+      >
+        <a href="#prices" className="btn-light">See all prices</a>
+        {tel && <a href={tel} className="btn-light-outline">Call {site.phone}</a>}
+      </HeroBand>
+      <FactStrip items={HIGHLIGHTS} label="A few prices" big />
 
-          <div className="group relative aspect-[4/5] overflow-hidden bg-ink md:aspect-[4/5]">
-            {site.images.salon ? (
-              <Image
-                src={site.images.salon}
-                alt="Inside the Blue Heaven salon"
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center">
-                <p className="display text-4xl italic text-white/25">The Salon</p>
-              </div>
-            )}
+      <SalonMenu menu={salonMenu} />
+
+      <section className="bg-tint">
+        <div className="container-x grid items-end gap-x-16 md:grid-cols-[5fr_7fr]">
+          <div className="arch relative mt-14 aspect-[1/0.95] w-full max-w-[500px]">
+            <Image
+              src="/images/brand-wall.jpg"
+              alt="Long dark wig on display in front of the Blue Heaven logo wall"
+              fill
+              sizes="(max-width: 768px) 100vw, 500px"
+              className="object-cover"
+              style={{ objectPosition: "52% 50%" }}
+            />
+          </div>
+          <div className="self-center py-14">
+            <h2 className="h-section text-brand">Wear a wig or patch?</h2>
+            <p className="mt-4 max-w-[480px] text-lg">
+              {servicing && `Wig servicing is ${servicing}. `}We also do consultation and fitting, hair patch
+              fixing, and wig cutting and styling. Message us for those prices.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              {askWigs && (
+                <a href={askWigs} target="_blank" rel="noopener noreferrer" className="btn-primary">Ask about wigs</a>
+              )}
+              <Link href="/#products" className="link py-2">Shop wig care</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="container-x grid gap-12 pt-16 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
-        {/* Service menu */}
+      <section className="container-x grid items-center gap-x-16 gap-y-10 py-16 sm:py-[72px] md:grid-cols-2">
         <div>
-          <p className="eyebrow">Menu</p>
-          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">Services</h2>
-          <div className="mt-8 space-y-10">
-            {site.salonServices.map((group) => (
-              <Reveal key={group.group}>
-                <h3 className="text-xl font-medium">{group.group}</h3>
-                <ul className="mt-2 divide-y divide-line border-y border-line">
-                  {group.items.map((service) => (
-                    <ServiceRow key={service.name} service={service} />
-                  ))}
-                </ul>
-              </Reveal>
+          <h2 className="h-section">Come upstairs</h2>
+          <p className="mt-5 whitespace-pre-line text-lg">{site.address}</p>
+          {site.hours.map((h) => (
+            <p key={h.days} className="mt-4 text-lg font-extrabold">Open {h.days.toLowerCase()}, {h.time}</p>
+          ))}
+          <div className="mt-3 flex flex-wrap gap-x-7">
+            {[site.phone, site.altPhone].filter(Boolean).map((n) => (
+              <a key={n} href={phoneLink(n)} className="link py-2.5">{n}</a>
             ))}
           </div>
+          <div className="flex flex-wrap gap-x-7">
+            {site.instagram.map((name) => (
+              <a key={name} href={`https://www.instagram.com/${name}/`} target="_blank" rel="noopener noreferrer" className="link py-2.5">
+                @{name}
+              </a>
+            ))}
+          </div>
+          {site.mapUrl && (
+            <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="btn-dark mt-5">Get directions</a>
+          )}
         </div>
-
-        {/* Visit */}
-        <aside className="h-fit border border-line bg-surface p-7 lg:sticky lg:top-40">
-          <h2 className="text-2xl font-medium">Visit us</h2>
-
-          {site.address && (
-            <div className="mt-5">
-              <p className="eyebrow">Address</p>
-              <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed">{site.address}</p>
-              {site.mapUrl && (
-                <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block text-sm">
-                  Open in Maps
-                </a>
-              )}
-            </div>
-          )}
-
-          {site.hours.length > 0 && (
-            <div className="mt-5">
-              <p className="eyebrow">Hours</p>
-              <dl className="mt-1.5 text-sm">
-                {site.hours.map((h) => (
-                  <div key={h.days} className="flex justify-between gap-4 py-1">
-                    <dt>{h.days}</dt>
-                    <dd className="text-muted">{h.time}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-
-          {(wa || tel) && (
-            <div className="mt-6 grid gap-3">
-              {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  Book on WhatsApp
-                </a>
-              )}
-              {tel && (
-                <a href={tel} className="btn-outline">
-                  Call {site.phone}
-                </a>
-              )}
-            </div>
-          )}
-
-          {!site.address && site.hours.length === 0 && !wa && !tel && (
-            <p className="mt-4 text-sm text-muted">Address and booking details will be added here shortly.</p>
-          )}
-
-          <p className="mt-6 border-t border-line pt-5 text-sm text-muted">
-            Need shampoo, adhesive or a wig cap?{" "}
-            <Link href="/#products" className="link">
-              Shop wig care online
-            </Link>
-          </p>
-        </aside>
+        <Image
+          src="/images/pedicure-corner.jpg"
+          alt="Pedicure chair beside shelves of hair and skin products"
+          width={1280}
+          height={960}
+          sizes="(max-width: 768px) 100vw, 590px"
+          className="h-auto w-full rounded-full"
+        />
       </section>
 
-      <section className="container-x pt-20 sm:pt-24">
+      <section className="container-x pb-20">
         <Reveal>
-          <p className="eyebrow">Gallery</p>
-          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">Inside the salon</h2>
+          <h2 className="h-section">Inside Blue Heaven</h2>
         </Reveal>
-        <ShopGallery photos={site.gallery.filter((photo) => photo.salon)} />
+        <ShopGallery photos={site.gallery} />
       </section>
-
-      {site.mapEmbed && (
-        <Reveal as="section" className="container-x pt-20 sm:pt-24">
-          <p className="eyebrow">Visit</p>
-          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">Find us</h2>
-          <ShopMap className="mt-8 aspect-[4/3] sm:aspect-[21/9]" />
-        </Reveal>
-      )}
     </main>
   );
 }

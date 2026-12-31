@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ShopMap from "@/components/ShopMap";
 import { site, whatsappLink, phoneLink } from "@/lib/site";
 
@@ -7,79 +8,71 @@ export const metadata = {
 };
 
 export default function ContactPage() {
-  const tel = phoneLink();
   const wa = whatsappLink(`Hello ${site.wordmark}, I have a question.`);
 
   return (
-    <main className="container-x py-12 sm:py-16">
-      <p className="eyebrow animate-fade-up">Contact</p>
-      <h1 className="mt-3 text-4xl font-medium leading-tight sm:text-5xl animate-fade-up delay-100">Contact us</h1>
-      <span className="rule mt-6" />
-      <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-        Questions about a product, an order or a salon appointment? Call, message or visit us.
-      </p>
-
-      <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
-        <div className="card h-fit p-7 text-sm">
-          <h2 className="text-2xl font-medium">{site.name}</h2>
-
-          {site.address && (
-            <div className="mt-5">
-              <p className="eyebrow">Address</p>
-              <p className="mt-1.5 whitespace-pre-line leading-relaxed">{site.address}</p>
-            </div>
-          )}
-
-          {tel && (
-            <div className="mt-5">
-              <p className="eyebrow">Phone and WhatsApp</p>
-              <p className="mt-1.5">
-                <a href={tel} className="link">
-                  {site.phone}
+    <main>
+      <section className="overflow-hidden bg-brand text-white">
+        <div className="container-x grid items-end gap-x-16 gap-y-10 pt-14 md:grid-cols-[1fr_480px]">
+          <div className="self-center md:pb-14">
+            <h1 className="h-page">Call, message or come in.</h1>
+            <div className="mt-6 flex flex-col items-start gap-2">
+              {[site.phone, site.altPhone].filter(Boolean).map((n) => (
+                <a
+                  key={n}
+                  href={phoneLink(n)}
+                  className="display whitespace-nowrap py-1 text-[clamp(24px,3vw,38px)] leading-tight underline decoration-[3px] underline-offset-8"
+                >
+                  {n}
                 </a>
-              </p>
-            </div>
-          )}
-
-          {site.hours.length > 0 && (
-            <div className="mt-5">
-              <p className="eyebrow">Hours</p>
-              {site.hours.map((h) => (
-                <p key={h.days} className="mt-1.5">
-                  {h.days}, {h.time}
-                </p>
               ))}
             </div>
-          )}
-
-          {site.gstin && (
-            <div className="mt-5">
-              <p className="eyebrow">GSTIN</p>
-              <p className="mt-1.5">{site.gstin}</p>
-            </div>
-          )}
-
-          <div className="mt-7 flex flex-col gap-3">
-            {tel && (
-              <a href={tel} className="btn-primary">
-                Call {site.phone}
-              </a>
-            )}
             {wa && (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-light mt-8">
                 Chat on WhatsApp
               </a>
             )}
-            {site.mapUrl && (
-              <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                Get directions
-              </a>
-            )}
+          </div>
+          <div className="arch relative aspect-square w-full max-w-[480px]">
+            <Image
+              src="/images/brand-wall.jpg"
+              alt="Long dark wig on display in front of the Blue Heaven logo wall"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 480px"
+              className="object-cover"
+              style={{ objectPosition: "52% 50%" }}
+            />
           </div>
         </div>
+      </section>
 
-        <ShopMap className="aspect-[4/3] md:aspect-auto md:min-h-[460px]" />
-      </div>
+      <section className="container-x grid gap-x-16 gap-y-10 py-16 sm:py-[72px] md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 className="h-section">Find us</h2>
+          <p className="mt-5 whitespace-pre-line text-lg">{site.address}</p>
+          {site.hours.map((h) => (
+            <p key={h.days} className="mt-4 text-lg font-extrabold">Open {h.days.toLowerCase()}, {h.time}</p>
+          ))}
+          {site.mapUrl && (
+            <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="btn-dark mt-5">Get directions</a>
+          )}
+          {site.instagram.length > 0 && (
+            <>
+              <h3 className="mt-8 text-xl">Instagram</h3>
+              {site.instagram.map((name) => (
+                <p key={name}>
+                  <a href={`https://www.instagram.com/${name}/`} target="_blank" rel="noopener noreferrer" className="link inline-block py-2">
+                    @{name}
+                  </a>
+                </p>
+              ))}
+            </>
+          )}
+          {site.gstin && <p className="mt-5 text-muted">GSTIN {site.gstin}</p>}
+        </div>
+        <ShopMap className="min-h-[360px] md:min-h-[440px]" />
+      </section>
     </main>
   );
 }

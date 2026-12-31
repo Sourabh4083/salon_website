@@ -35,12 +35,12 @@ function SearchBox({ className = "", onSubmitted }) {
 
   return (
     <form onSubmit={submit} className={`relative ${className}`} role="search">
-      <Search className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+      <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Search products, brands"
-        className="w-full border-b border-line bg-transparent py-2 pl-6 pr-2 text-sm placeholder:text-slate-400 focus:border-ink focus:outline-none"
+        placeholder="Search products"
+        className="h-11 w-full rounded-full border-2 border-slate-400 bg-white pl-10 pr-4 text-base placeholder:text-slate-500 focus:border-brand focus:outline-none"
         aria-label="Search products"
       />
     </form>
@@ -95,7 +95,7 @@ function UserMenu({ user, onLogout }) {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-11 items-center gap-1.5 text-sm font-medium hover:text-brand-ink"
+        className="flex min-h-11 items-center gap-1.5 font-semibold hover:text-brand"
         aria-haspopup="menu"
         aria-expanded={open}
       >
@@ -125,10 +125,8 @@ function UserMenu({ user, onLogout }) {
 export default function Navbar({ categories = [] }) {
   const { totalItem, logout, user } = useCart();
   const [isOpen, setIsOpen] = useState(false);
-  const progressRef = useRef(null);
   const pathname = usePathname();
   const params = useSearchParams();
-  const activeCategory = (params.get("category") || "").toLowerCase();
 
   useEffect(() => setIsOpen(false), [pathname, params]);
 
@@ -140,28 +138,6 @@ export default function Navbar({ categories = [] }) {
     };
   }, [isOpen]);
 
-  // Gold line along the bottom of the header that fills as the page scrolls.
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const done = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${done})`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [pathname, params]);
-
   const handleLogout = async () => {
     await logout();
     toast.success("Logged out");
@@ -169,7 +145,6 @@ export default function Navbar({ categories = [] }) {
   };
 
   const isAdminArea = pathname.startsWith("/admin");
-  const onHome = pathname === "/";
   // Send people back to where they were after signing in.
   const loginHref =
     pathname && pathname !== "/" && !pathname.startsWith("/login") && !pathname.startsWith("/register")
@@ -178,128 +153,78 @@ export default function Navbar({ categories = [] }) {
   const registerHref = loginHref.replace("/login", "/register");
 
   const isActive = (link) => {
-    if (link.href.startsWith("/#")) return false;
+    if (link.href.startsWith("/#")) return pathname === "/" || pathname.startsWith("/product/");
     return pathname === link.href;
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line">
-      <div className="glass absolute inset-0 -z-10" aria-hidden="true" />
-      {/* Announcement line */}
-      <div className="bg-ink text-white">
-        <p className="container-x py-1.5 text-center text-[11px] uppercase tracking-[0.16em]">
-          Free delivery over {formateCurrency(site.shipping.freeAt)}
-          {/* One line only: the mobile menu below is pinned to this header's height. */}
-          <span className="hidden sm:inline">
-            <span className="mx-2 text-brand-2">|</span>
-            Prices include {gstPercent}% GST
+    <header className="sticky top-0 z-50 border-b border-line bg-bg">
+      <div className="container-x flex h-[75px] items-center justify-between gap-3 lg:gap-6">
+        <Link href="/" className="flex min-w-0 items-center gap-3 leading-none">
+          <LogoMark priority className="h-11 w-auto shrink-0 sm:h-12" />
+          <span className="min-w-0">
+            <span className="display block whitespace-nowrap text-xl leading-tight text-brand">{site.wordmark}</span>
+            <span className="block whitespace-nowrap text-[13px] font-bold leading-tight sm:text-[15px]">{site.strapline}</span>
           </span>
-        </p>
-      </div>
+        </Link>
 
-      <div className="container-x grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
-        {/* Left: menu button on mobile, links on desktop */}
-        <div className="flex items-center">
-          <button
-            className="-ml-2 grid h-11 w-11 place-items-center md:hidden"
-            onClick={() => setIsOpen((v) => !v)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+        <div className="flex items-center gap-1 md:gap-5">
+          {!isAdminArea && <SearchBox className="hidden w-52 lg:block" />}
 
           {!isAdminArea && (
-            <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium md:flex lg:gap-7" aria-label="Main">
+            <nav className="hidden items-center gap-5 whitespace-nowrap font-semibold md:flex" aria-label="Main">
               {PRIMARY_LINKS.map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`nav-link py-1 ${isActive(link) ? "is-active" : ""}`}
+                  aria-current={isActive(link) ? "page" : undefined}
+                  className={`nav-link py-2.5 hover:text-brand ${isActive(link) ? "is-active text-brand" : ""}`}
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
           )}
-        </div>
-
-        {/* Centre: logo and wordmark */}
-        <Link href="/" className="group flex items-center gap-2.5 leading-none sm:gap-3">
-          <LogoMark
-            priority
-            className="h-9 w-auto shrink-0 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:h-12"
-          />
-          <span>
-            <span className="display block whitespace-nowrap text-xl font-medium sm:text-[28px]">{site.wordmark}</span>
-            <span className="mt-1 hidden whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.26em] text-accent min-[380px]:block sm:text-[10px] sm:tracking-[0.28em]">
-              {site.strapline}
-            </span>
-          </span>
-        </Link>
-
-        {/* Right: search, account, cart */}
-        <div className="flex items-center justify-end gap-5">
-          {!isAdminArea && <SearchBox className="hidden w-48 lg:block" />}
 
           <div className="hidden md:block">
             {user ? (
               <UserMenu user={user} onLogout={handleLogout} />
             ) : (
-              <Link href={loginHref} className="flex min-h-11 items-center gap-1.5 text-sm font-medium hover:text-brand-ink">
-                <User className="h-[18px] w-[18px]" /> Sign in
+              <Link href={loginHref} className="flex min-h-11 items-center whitespace-nowrap font-semibold hover:text-brand">
+                Sign in
               </Link>
             )}
           </div>
 
           <Link
             href="/cart"
-            className="relative -mr-2 grid h-11 w-11 place-items-center hover:text-brand-ink"
+            className="relative grid h-11 w-11 place-items-center hover:text-brand"
             aria-label={`Cart, ${totalItem} ${totalItem === 1 ? "item" : "items"}`}
           >
-            <ShoppingBag className="h-5 w-5" />
+            <ShoppingBag className="h-6 w-6" />
             {totalItem > 0 && (
-              <span className="absolute right-0 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">
+              <span className="absolute right-0 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-xs font-bold text-white">
                 {totalItem}
               </span>
             )}
           </Link>
+
+          <button
+            className="-mr-2 grid h-11 w-11 place-items-center md:hidden"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Search on tablet and mobile, where it does not fit in the bar */}
-      {!isAdminArea && onHome && (
-        <div className="container-x pb-3 lg:hidden">
-          <SearchBox />
-        </div>
-      )}
-
-      {/* Category line */}
-      {!isAdminArea && categories.length > 0 && (
-        <div className="hidden border-t border-line md:block">
-          <nav
-            className="container-x no-scrollbar flex justify-center gap-7 overflow-x-auto py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted"
-            aria-label="Categories"
-          >
-            {categories.map((c) => (
-              <Link
-                key={c}
-                href={`/?category=${encodeURIComponent(c)}#products`}
-                className={`whitespace-nowrap transition-colors hover:text-ink ${
-                  onHome && activeCategory === c.toLowerCase() ? "text-ink" : ""
-                }`}
-              >
-                {c}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      )}
-
       {/* Mobile menu: full-height panel */}
       {isOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[92px] z-50 overflow-y-auto border-t border-line bg-bg md:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 overflow-y-auto border-t border-line bg-bg md:hidden">
           <div className="container-x flex min-h-full flex-col py-6">
+            {!isAdminArea && <SearchBox className="mb-6" onSubmitted={() => setIsOpen(false)} />}
             {!isAdminArea && (
               <nav className="divide-y divide-line border-y border-line" aria-label="Main">
                 {PRIMARY_LINKS.map((link) => (
@@ -318,7 +243,7 @@ export default function Navbar({ categories = [] }) {
                     <Link
                       key={c}
                       href={`/?category=${encodeURIComponent(c)}#products`}
-                      className="flex min-h-11 items-center border border-line bg-surface px-4 text-sm"
+                      className="chip flex items-center first-letter:uppercase"
                     >
                       {c}
                     </Link>
@@ -343,7 +268,7 @@ export default function Navbar({ categories = [] }) {
                   />
                 </div>
               ) : (
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="mt-3 flex flex-wrap gap-3">
                   <Link href={loginHref} className="btn-outline">
                     Sign in
                   </Link>
@@ -357,11 +282,6 @@ export default function Navbar({ categories = [] }) {
         </div>
       )}
 
-      <span
-        ref={progressRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-px left-0 h-0.5 w-full origin-left scale-x-0 bg-brand-2"
-      />
     </header>
   );
 }

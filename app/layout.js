@@ -1,9 +1,8 @@
 import { Suspense } from "react";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import Ambience from "@/components/Ambience";
 import CompleteProfileBanner from "@/components/CompleteProfileBanner";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
@@ -13,14 +12,10 @@ import { getCategories } from "@/lib/products";
 import { site } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 
-const serif = Fraunces({
+// One family for everything; the width axis gives headings their wide cut.
+const body = Archivo({
   subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const body = DM_Sans({
-  subsets: ["latin"],
+  axes: ["wdth"],
   variable: "--font-body",
   display: "swap",
 });
@@ -56,13 +51,12 @@ export default async function RootLayout({ children }) {
   const user = publicUser(userPayload);
 
   return (
-    <html lang="en" className={`${serif.variable} ${body.variable}`}>
+    <html lang="en" className={body.variable}>
       <body className="flex min-h-screen flex-col">
         {/* Scroll-reveal content starts hidden; without JavaScript, show it. */}
         <noscript>
           <style>{".reveal{opacity:1;transform:none}"}</style>
         </noscript>
-        <Ambience />
         <Toaster
           position="top-right"
           gutter={10}
@@ -72,30 +66,27 @@ export default async function RootLayout({ children }) {
             style: {
               maxWidth: "min(360px, calc(100vw - 32px))",
               padding: "12px 16px",
-              borderRadius: "2px",
-              border: "1px solid #ded6c8",
-              borderLeft: "3px solid #a8843f",
+              borderRadius: "16px",
+              border: "2px solid #111318",
               background: "#ffffff",
-              color: "#14233b",
-              fontSize: "14px",
+              color: "#111318",
+              fontSize: "15px",
               fontWeight: 500,
               lineHeight: 1.4,
-              boxShadow: "0 12px 32px -12px rgba(20, 35, 59, 0.35)",
+              boxShadow: "0 12px 32px -12px rgba(17, 19, 24, 0.35)",
             },
             success: {
-              style: { borderLeft: "3px solid #2f6b4f" },
-              iconTheme: { primary: "#2f6b4f", secondary: "#ffffff" },
+              iconTheme: { primary: "#0b2a8f", secondary: "#ffffff" },
             },
             error: {
               duration: 5000,
-              style: { borderLeft: "3px solid #b91c1c" },
-              iconTheme: { primary: "#b91c1c", secondary: "#ffffff" },
+              iconTheme: { primary: "#c40a12", secondary: "#ffffff" },
             },
           }}
         />
         <CartProvider initialUser={user}>
           {/* Navbar reads useSearchParams, which needs a Suspense boundary. */}
-          <Suspense fallback={<div className="h-[92px] border-b border-line bg-bg" />}>
+          <Suspense fallback={<div className="h-[76px] border-b border-line bg-bg" />}>
             <Navbar categories={categories} />
           </Suspense>
           <CompleteProfileBanner />

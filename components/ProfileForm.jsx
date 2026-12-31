@@ -151,11 +151,11 @@ export default function ProfileForm({ initialProfile, account = {}, hasAddress =
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-2 text-sm">
-          <Link href="/my-orders" className="flex min-h-11 flex-col items-center justify-center gap-1 border border-line bg-surface p-3 text-center transition-colors hover:border-ink">
+          <Link href="/my-orders" className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface p-3 text-center transition-colors hover:border-ink">
             <Package className="h-5 w-5" />
             My orders
           </Link>
-          <Link href="/cart" className="flex min-h-11 flex-col items-center justify-center gap-1 border border-line bg-surface p-3 text-center transition-colors hover:border-ink">
+          <Link href="/cart" className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface p-3 text-center transition-colors hover:border-ink">
             <ShoppingBag className="h-5 w-5" />
             My cart
           </Link>
@@ -172,7 +172,7 @@ export default function ProfileForm({ initialProfile, account = {}, hasAddress =
             </div>
             <ul className="mt-3 flex flex-wrap gap-2">
               {checklist.map((c) => (
-                <li key={c.label} className={`flex items-center gap-1.5 border px-2.5 py-1 text-xs ${c.done ? "border-line text-muted" : "border-ink font-medium"}`}>
+                <li key={c.label} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${c.done ? "border-line text-muted" : "border-ink font-medium"}`}>
                   {c.done && <Check className="h-3.5 w-3.5 text-brand-2" />}
                   {c.label}
                 </li>
@@ -326,7 +326,7 @@ export default function ProfileForm({ initialProfile, account = {}, hasAddress =
         <button
           type="button"
           onClick={handleLogout}
-          className="flex min-h-11 w-full items-center justify-center gap-2 border border-line bg-surface px-6 py-3 text-sm font-medium transition-colors border-red-700 text-red-700 sm:w-auto"
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium transition-colors border-red-700 text-red-700 sm:w-auto"
         >
           <LogOut className="h-4 w-4" /> Sign out
         </button>

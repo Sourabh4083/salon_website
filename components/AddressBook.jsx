@@ -119,11 +119,11 @@ export default function AddressBook({ initialAddresses, legacyAddress, defaults 
       <ul className="mt-5 space-y-3">
         {addresses.map((a) =>
           editing === a.id ? (
-            <li key={a.id} className="border border-ink p-4 sm:p-5">
+            <li key={a.id} className="rounded-2xl border border-ink p-4 sm:p-5">
               <AddressForm initial={a} onSubmit={update(a.id)} onCancel={() => setEditing(null)} submitLabel="Save changes" />
             </li>
           ) : (
-            <li key={a.id} className="flex flex-col gap-3 border border-line p-4 sm:flex-row sm:items-start sm:justify-between">
+            <li key={a.id} className="flex flex-col gap-3 rounded-2xl border border-line p-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                 <AddressText address={a} />
@@ -147,7 +147,7 @@ export default function AddressBook({ initialAddresses, legacyAddress, defaults 
       </ul>
 
       {(editing === "new" || addresses.length === 0) && (
-        <div className={`${addresses.length ? "mt-3 border border-ink p-4 sm:p-5" : ""}`}>
+        <div className={`${addresses.length ? "mt-3 rounded-2xl border border-ink p-4 sm:p-5" : ""}`}>
           {addresses.length > 0 && <p className="mb-4 font-medium">New address</p>}
           <AddressForm
             initial={defaults}

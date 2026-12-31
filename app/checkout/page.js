@@ -145,7 +145,7 @@ export default function CheckoutPage() {
         description: "Order payment",
         order_id: razorpayData.id,
         prefill: { name: selected.name, contact: `+91${selected.phone}` },
-        theme: { color: "#14233b" },
+        theme: { color: "#0b2a8f" },
         modal: { ondismiss: () => setSubmitting(false) },
         handler: (response) => confirmOrder(response),
       });
@@ -169,7 +169,7 @@ export default function CheckoutPage() {
   return (
     <main className="container-x py-8 sm:py-12">
       <div className="flex items-center gap-3">
-        <h1 className="text-3xl font-medium">Checkout</h1>
+        <h1 className="h-page">Checkout</h1>
         <span className="pill border border-line text-muted"><Lock className="h-3 w-3" /> Secure</span>
       </div>
 
@@ -210,8 +210,8 @@ export default function CheckoutPage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
         {/* Delivery address */}
-        <section className="card p-6 sm:p-8">
-          <h2 className="text-lg font-medium">Delivery address</h2>
+        <section>
+          <h2 className="text-2xl">Delivery address</h2>
           <p className="mt-1 text-sm text-muted">Where should we send your order?</p>
 
           {addresses === null ? (
@@ -227,7 +227,7 @@ export default function CheckoutPage() {
                   {[...addresses, ...(oneOff ? [{ ...oneOff, id: "one-off" }] : [])].map((a) => (
                     <label
                       key={a.id}
-                      className={`flex cursor-pointer gap-3 border p-4 transition-colors ${selectedId === a.id ? "border-ink bg-surface" : "border-line hover:border-slate-400"}`}
+                      className={`flex cursor-pointer gap-3 rounded-2xl border-2 p-4 transition-colors ${selectedId === a.id ? "border-brand bg-surface" : "border-line hover:border-slate-400"}`}
                     >
                       <input
                         type="radio"
@@ -239,7 +239,7 @@ export default function CheckoutPage() {
                       />
                       <div className="min-w-0">
                         <AddressText address={a} />
-                        {a.id === "one-off" && <p className="mt-1 text-xs text-muted">For this order only (not saved)</p>}
+                        {a.id === "one-off" && <p className="mt-1 text-[15px] text-slate-700">For this order only (not saved)</p>}
                       </div>
                     </label>
                   ))}
@@ -247,7 +247,7 @@ export default function CheckoutPage() {
               )}
 
               {adding ? (
-                <div className={hasChoices ? "border border-ink p-4 sm:p-5" : ""}>
+                <div className={hasChoices ? "rounded-2xl border-2 border-brand p-4 sm:p-5" : ""}>
                   {hasChoices && <p className="mb-4 font-medium">New address</p>}
                   <AddressForm
                     initial={{ name: user?.name || "", phone: user?.phone || "" }}
@@ -261,7 +261,7 @@ export default function CheckoutPage() {
                         Save this address to my account
                       </label>
                     ) : (
-                      <p className="text-xs text-muted">You have {MAX_ADDRESSES} saved addresses, so this one is used for this order only.</p>
+                      <p className="text-[15px] text-slate-700">You have {MAX_ADDRESSES} saved addresses, so this one is used for this order only.</p>
                     )}
                   </AddressForm>
                 </div>
@@ -287,27 +287,27 @@ export default function CheckoutPage() {
               )}
             </button>
             {adding && hasChoices && (
-              <p className="text-center text-xs text-muted">Finish or cancel the new address to continue.</p>
+              <p className="text-center text-[15px] text-slate-700">Finish or cancel the new address to continue.</p>
             )}
             {adding && !hasChoices && (
-              <p className="text-center text-xs text-muted">Add your delivery address above to continue.</p>
+              <p className="text-center text-[15px] text-slate-700">Add your delivery address above to continue.</p>
             )}
 
-            <p className="flex items-center justify-center gap-1.5 text-xs text-muted">
+            <p className="flex items-center justify-center gap-1.5 text-[15px] text-slate-700">
               <ShieldCheck className="h-3.5 w-3.5" /> Payments are processed by Razorpay. We never see your card details.
             </p>
           </div>
         </section>
 
         {/* Summary */}
-        <aside className="card h-fit p-6 lg:sticky lg:top-28">
-          <h2 className="text-lg font-medium">Order summary</h2>
-          <ul className="mt-4 max-h-80 space-y-4 overflow-y-auto pr-1">
+        <aside className="panel h-fit p-7 lg:sticky lg:top-24">
+          <h2 className="text-2xl">Order summary</h2>
+          <ul className="mt-4 max-h-80 space-y-4 overflow-y-auto pr-1 pt-2">
             {cartItem.map((item) => (
               <li key={item._id} className="flex items-center gap-3">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
-                  {item.image && <Image src={item.image} alt={item.title} fill sizes="56px" className="object-cover" />}
-                  <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[10px] font-bold text-white">
+                <div className="relative h-14 w-14 shrink-0 rounded-xl bg-white">
+                  {item.image && <Image src={item.image} alt={item.title} fill sizes="56px" className="rounded-xl object-cover" />}
+                  <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-xs font-bold text-white">
                     {item.quantity}
                   </span>
                 </div>
@@ -316,13 +316,13 @@ export default function CheckoutPage() {
               </li>
             ))}
           </ul>
-          <dl className="mt-5 space-y-3 border-t border-line pt-5 text-sm">
-            <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="font-medium">{formateCurrency(subTotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd className="font-medium">{shipping === 0 ? <span className="text-success">Free</span> : formateCurrency(shipping)}</dd></div>
-            <div className="h-px bg-line" />
-            <div className="flex justify-between"><dt className="font-semibold">Total</dt><dd className="text-xl font-semibold">{formateCurrency(total)}</dd></div>
+          <dl className="mt-5 space-y-3 border-t border-line pt-5">
+            <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-medium">{formateCurrency(subTotal)}</dd></div>
+            <div className="flex justify-between"><dt>Delivery</dt><dd className="font-medium">{shipping === 0 ? "Free" : formateCurrency(shipping)}</dd></div>
+            <div className="h-0.5 bg-ink" />
+            <div className="flex justify-between"><dt className="font-semibold">Total</dt><dd className="display text-[26px]">{formateCurrency(total)}</dd></div>
           </dl>
-          <dl className="mt-4 space-y-1 border-t border-line pt-4 text-xs text-muted">
+          <dl className="mt-4 space-y-1 border-t border-line pt-4 text-[15px] text-slate-700">
             <div className="flex justify-between"><dt>Taxable value</dt><dd>{formateCurrency(taxable, 2)}</dd></div>
             <div className="flex justify-between"><dt>GST ({gstPercent}%) included</dt><dd>{formateCurrency(gst, 2)}</dd></div>
             <div className="flex justify-between"><dt>Seller GSTIN</dt><dd>{site.gstin}</dd></div>

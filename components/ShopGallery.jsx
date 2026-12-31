@@ -102,7 +102,7 @@ export default function ShopGallery({ photos }) {
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`View photo: ${photo.alt}`}
-              className="group relative block w-full overflow-hidden bg-slate-100"
+              className="group relative block w-full overflow-hidden rounded-2xl bg-tint"
             >
               <Image
                 src={photo.src}

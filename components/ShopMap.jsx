@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export default function ShopMap({ className = "" }) {
   if (!site.mapEmbed) return null;
   return (
-    <div className={`relative overflow-hidden border border-line bg-slate-100 ${className}`}>
+    <div className={`relative overflow-hidden rounded-3xl bg-tint ${className}`}>
       <iframe
         src={site.mapEmbed}
         title={`${site.name} on Google Maps`}

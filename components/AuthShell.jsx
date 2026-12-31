@@ -1,46 +1,49 @@
-import Link from "next/link";
-import { site } from "@/lib/site";
-import { LogoBadge } from "@/components/Logo";
-
-const BENEFITS = [
-  "Track every order in one place",
-  "Check out faster next time",
-  "Your cart is saved across devices",
-];
+// The arch pattern from the salon wallpaper, drawn in the brand blue.
+function Wallpaper() {
+  const pill = (x, light) =>
+    [0, 8, 16].map((d) => (
+      <rect
+        key={`${x}-${d}`}
+        x={x + d}
+        y={10 + d}
+        width={60 - 2 * d}
+        height={120 - 2 * d}
+        rx={30 - d}
+        fill={light && d === 0 ? "#e8edfb" : "none"}
+        stroke={light ? "#0b2a8f" : "#5d78cf"}
+        strokeWidth="3"
+      />
+    ));
+  return (
+    <svg aria-hidden="true" className="absolute inset-0 h-full w-full">
+      <defs>
+        <pattern id="wallpaper" width="140" height="140" patternUnits="userSpaceOnUse">
+          {pill(5, false)}
+          {pill(75, true)}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#wallpaper)" />
+    </svg>
+  );
+}
 
 // Shared two-panel layout for login and register.
 export default function AuthShell({ title, subtitle, children, footer }) {
   return (
-    <main className="container-x py-10 sm:py-16">
-      <div className="card mx-auto grid max-w-5xl overflow-hidden lg:grid-cols-[1fr_1.1fr]">
-        {/* Brand panel */}
-        <div className="hidden flex-col justify-between bg-ink p-10 text-white lg:flex">
-          <Link href="/" className="w-fit">
-            <LogoBadge className="h-auto w-24" />
-          </Link>
-          <div>
-            <p className="display text-4xl font-medium leading-tight">
-              Hair that looks
-              <br />
-              <em className="font-normal">like your own.</em>
-            </p>
-            <ul className="mt-8 divide-y divide-white/15 border-y border-white/15 text-sm text-white/80">
-              {BENEFITS.map((b) => (
-                <li key={b} className="py-3">
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="text-xs text-white/50">GSTIN {site.gstin}</p>
+    <main className="grid md:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-brand md:block">
+        <Wallpaper />
+        <div className="absolute inset-x-5 bottom-5 max-w-[420px] rounded-3xl bg-white p-6">
+          <p className="display text-[26px] leading-tight">Track your orders and check out faster.</p>
         </div>
+      </div>
 
-        {/* Form panel */}
-        <div className="p-6 sm:p-10">
-          <h1 className="text-3xl font-medium sm:text-4xl">{title}</h1>
-          {subtitle && <p className="mt-2 text-sm text-muted">{subtitle}</p>}
+      <div className="flex justify-center px-5 py-12 sm:py-[72px]">
+        <div className="w-full max-w-[440px]">
+          <h1 className="h-page">{title}</h1>
+          {subtitle && <p className="mt-3 text-slate-700">{subtitle}</p>}
           <div className="mt-8">{children}</div>
-          {footer && <div className="mt-6 text-center text-sm text-muted">{footer}</div>}
+          {footer && <div className="mt-6">{footer}</div>}
         </div>
       </div>
     </main>
