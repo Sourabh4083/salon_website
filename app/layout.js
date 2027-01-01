@@ -10,6 +10,8 @@ import { Toaster } from "react-hot-toast";
 import { getCurrentUser } from "@/lib/auth";
 import { getCategories } from "@/lib/products";
 import { site } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { businessData } from "@/lib/structuredData";
 import { Analytics } from "@vercel/analytics/next";
 
 // One family for everything; the width axis gives headings their wide cut.
@@ -53,6 +55,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={body.variable}>
       <body className="flex min-h-screen flex-col">
+        <JsonLd data={businessData()} />
         {/* Scroll-reveal content starts hidden; without JavaScript, show it. */}
         <noscript>
           <style>{".reveal{opacity:1;transform:none}"}</style>

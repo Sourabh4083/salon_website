@@ -22,12 +22,13 @@ export default function CategoryTiles({ categories, products, active = "" }) {
             aria-current={isActive ? "true" : undefined}
             className="group"
           >
-            <div className="arch bg-tint px-[16%] pt-[26%]">
+            {/* Hidden from screen readers: the name is read from the text below. */}
+            <div aria-hidden="true" className="arch bg-tint px-[16%] pt-[26%]">
               <div className="relative aspect-square">
                 {img && (
                   <Image
                     src={img}
-                    alt=""
+                    alt={c}
                     fill
                     sizes="(max-width: 768px) 35vw, 200px"
                     className="cutout object-contain transition duration-500 group-hover:scale-[1.04]"

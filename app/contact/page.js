@@ -3,6 +3,7 @@ import ShopMap from "@/components/ShopMap";
 import { site, whatsappLink, phoneLink } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact us",
   description: `Phone, WhatsApp, address and opening hours for ${site.name}.`,
 };
@@ -51,6 +52,7 @@ export default function ContactPage() {
         <div>
           <h2 className="h-section">Find us</h2>
           <p className="mt-5 whitespace-pre-line text-lg">{site.address}</p>
+          {site.landmark && <p className="mt-2 text-muted">{site.landmark}</p>}
           {site.hours.map((h) => (
             <p key={h.days} className="mt-4 text-lg font-extrabold">Open {h.days.toLowerCase()}, {h.time}</p>
           ))}

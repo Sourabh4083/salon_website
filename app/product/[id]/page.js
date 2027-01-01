@@ -6,6 +6,8 @@ import ProductGallery from "@/components/ProductGallery";
 import ProductCard from "@/components/ProductCard";
 import { formateCurrency } from "@/utils/formatCurrency";
 import { getProductById, getRelatedProducts } from "@/lib/products";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbData, productData } from "@/lib/structuredData";
 import { site, gstPercent, whatsappLink } from "@/lib/site";
 
 export async function generateMetadata({ params }) {
@@ -15,7 +17,13 @@ export async function generateMetadata({ params }) {
   return {
     title: product.title,
     description: product.description || `${product.title} from ${site.shortName}.`,
-    openGraph: product.image ? { images: [product.image] } : undefined,
+    alternates: { canonical: `/product/${product._id}` },
+    // Setting openGraph here replaces the layout's, so repeat its basics.
+    openGraph: {
+      siteName: site.name,
+      type: "website",
+      images: [product.image ? { url: product.image, alt: product.title } : { url: "/images/logo.png", alt: site.name }],
+    },
   };
 }
 
@@ -49,6 +57,8 @@ export default async function ProductDetail({ params }) {
 
   return (
     <main className="container-x pb-28 pt-6 md:pb-[72px]">
+      <JsonLd data={productData(product)} />
+      <JsonLd data={breadcrumbData(product)} />
       {/* Breadcrumb */}
       <nav className="flex items-center gap-1.5 text-[15px] text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>

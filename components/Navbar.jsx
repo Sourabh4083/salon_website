@@ -12,6 +12,7 @@ import { formateCurrency } from "@/utils/formatCurrency";
 
 const PRIMARY_LINKS = [
   { label: "Shop", href: "/#products" },
+  { label: "Wigs", href: "/wigs" },
   { label: "Salon", href: "/salon" },
   { label: "Contact", href: "/contact" },
 ];
@@ -154,7 +155,7 @@ export default function Navbar({ categories = [] }) {
 
   const isActive = (link) => {
     if (link.href.startsWith("/#")) return pathname === "/" || pathname.startsWith("/product/");
-    return pathname === link.href;
+    return pathname === link.href || pathname.startsWith(`${link.href}/`);
   };
 
   return (

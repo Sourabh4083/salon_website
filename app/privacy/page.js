@@ -2,6 +2,7 @@ import PolicyPage from "@/components/PolicyPage";
 import { site } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy policy",
   description: `How ${site.name} collects and uses your details.`,
 };

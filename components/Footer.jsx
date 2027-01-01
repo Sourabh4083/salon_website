@@ -24,8 +24,10 @@ export default function Footer({ categories = [], user = null }) {
         </div>
 
         <div>
-          <h2 className={title}>Help</h2>
+          <h2 className={title}>Wigs, salon and help</h2>
           <ul>
+            <li><Link href="/wigs/women" className="footer-link">Women&apos;s wigs</Link></li>
+            <li><Link href="/wigs/men" className="footer-link">Men&apos;s wigs</Link></li>
             <li><Link href="/salon" className="footer-link">Salon services</Link></li>
             <li><Link href="/my-orders" className="footer-link">Track an order</Link></li>
             {/* Sign-in and sign-up links only make sense for guests. */}
