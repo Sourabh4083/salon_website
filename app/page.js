@@ -8,13 +8,39 @@ import HeroBand from "@/components/HeroBand";
 import FactStrip from "@/components/FactStrip";
 import Reveal from "@/components/Reveal";
 import { getCategories, getFacets, getProducts, searchProducts } from "@/lib/products";
+import WigRanges from "@/components/WigRanges";
 import { site, gstPercent, whatsappLink } from "@/lib/site";
 import { formateCurrency } from "@/utils/formatCurrency";
 import { SUITABLE_FOR } from "@/lib/catalog";
 
-export const metadata = {
-  title: { absolute: `${site.name} | ${site.tagline}` },
-};
+// The home page and each category are pages worth finding in Google. Searches,
+// filters and sorting only rearrange the same products, so they point back to
+// the plain page.
+function canonicalUrl(category, page) {
+  const query = new URLSearchParams();
+  if (category) query.set("category", category);
+  if (page > 1) query.set("page", String(page));
+  // %20 rather than +, to match the links on the site and the sitemap.
+  const qs = query.toString().replace(/\+/g, "%20");
+  return qs ? `${site.url}/?${qs}` : site.url;
+}
+
+export async function generateMetadata({ searchParams }) {
+  const sp = await searchParams;
+  const category = known(await getCategories(), sp?.category);
+  const page = Math.max(1, Math.floor(Number(sp?.page)) || 1);
+
+  return {
+    // With a metadataBase, Next drops the query string from a canonical on
+    // "/". The canonical below is already a full address, so none is needed.
+    metadataBase: null,
+    alternates: { canonical: canonicalUrl(category, page) },
+    // The layout's title template does not apply to the page beside it.
+    title: { absolute: category ? `${category} | ${site.shortName}` : `${site.name} | ${site.tagline}` },
+    ...(category && { description: `${category} from ${site.name}, Raipur. Order online or visit the salon.` }),
+    ...(sp?.q && { robots: { index: false, follow: true } }),
+  };
+}
 
 function SalonBand() {
   const wa = whatsappLink(`Hello ${site.wordmark}, I would like to book a salon appointment.`);
@@ -149,6 +175,14 @@ export default async function Home({ searchParams }) {
         )}
 
         <Pagination page={result.page} totalPages={result.totalPages} />
+      </section>
+
+      <section className="container-x pb-20">
+        <h2 className="h-section">Wigs and hair patches</h2>
+        <p className="mt-3 max-w-[560px] text-lg text-slate-700">
+          Order online on WhatsApp, or visit our Raipur shop to see and try them first.
+        </p>
+        <WigRanges />
       </section>
 
       <SalonBand />

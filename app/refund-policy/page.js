@@ -2,6 +2,7 @@ import PolicyPage from "@/components/PolicyPage";
 import { site } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: "/refund-policy" },
   title: "Refund and cancellation policy",
   description: `Returns, refunds and cancellations at ${site.name}.`,
 };

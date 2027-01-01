@@ -22,7 +22,7 @@ export default function ProductCard({ product, priority = false }) {
           {product.image ? (
             <Image
               src={product.image}
-              alt=""
+              alt={product.title}
               fill
               sizes={CARD_SIZES}
               priority={priority}

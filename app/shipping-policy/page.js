@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { formateCurrency } from "@/utils/formatCurrency";
 
 export const metadata = {
+  alternates: { canonical: "/shipping-policy" },
   title: "Shipping policy",
   description: `Delivery charges and how orders are delivered by ${site.name}.`,
 };

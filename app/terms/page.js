@@ -3,6 +3,7 @@ import PolicyPage from "@/components/PolicyPage";
 import { site, gstPercent } from "@/lib/site";
 
 export const metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms and conditions",
   description: `The terms for buying from ${site.name}.`,
 };

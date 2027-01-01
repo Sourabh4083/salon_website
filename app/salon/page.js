@@ -10,7 +10,8 @@ import ShopGallery from "@/components/ShopGallery";
 import Reveal from "@/components/Reveal";
 
 export const metadata = {
-  title: "Salon services and prices",
+  alternates: { canonical: "/salon" },
+  title: "Unisex salon in Raipur: services and prices",
   description: `Haircuts, colour, facials, waxing, nails and wig services with prices at ${site.name}, Raipur.`,
 };
 
@@ -33,13 +34,17 @@ const HIGHLIGHTS = [
 export default function SalonPage() {
   const tel = phoneLink();
   const askWigs = whatsappLink(`Hello ${site.wordmark}, I would like to ask about wig services.`);
-  const servicing = priceOf("Wigs and hair patches", "Wig servicing");
+  const wigPrices = salonMenu
+    .find((s) => s.id === "wigs")
+    .groups.flatMap((g) => g.items.map((i) => i.price))
+    .filter((p) => p != null);
+  const wigServiceFrom = wigPrices.length > 0 ? Math.min(...wigPrices) : null;
 
   return (
     <main>
       <HeroBand
         title={<>Look good.<br />Know the price.</>}
-        text="Haircuts, colour, facials, waxing, nails and wig services for men and women, on the first floor at Fafadih Chowk."
+        text="Haircuts, colour, facials, waxing, nails and wig services for men and women, on the first floor near Fafadih Chowk."
         photos={site.heroPhotos.salon}
       >
         <a href="#prices" className="btn-light">See all prices</a>
@@ -64,13 +69,14 @@ export default function SalonPage() {
           <div className="self-center py-14">
             <h2 className="h-section text-brand">Wear a wig or patch?</h2>
             <p className="mt-4 max-w-[480px] text-lg">
-              {servicing && `Wig servicing is ${servicing}. `}We also do consultation and fitting, hair patch
-              fixing, and wig cutting and styling. Message us for those prices.
+              We do wig servicing, consultation and fitting, hair patch fixing, and wig cutting and
+              styling{wigServiceFrom != null && `, from ${formateCurrency(wigServiceFrom)}`}.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               {askWigs && (
                 <a href={askWigs} target="_blank" rel="noopener noreferrer" className="btn-primary">Ask about wigs</a>
               )}
+              <Link href="/wigs" className="link py-2">See wigs and prices</Link>
               <Link href="/#products" className="link py-2">Shop wig care</Link>
             </div>
           </div>
