@@ -29,6 +29,7 @@ export const metadata = {
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
+  applicationName: site.name,
   openGraph: {
     siteName: site.name,
     type: "website",

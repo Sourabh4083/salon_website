@@ -12,6 +12,8 @@ import WigRanges from "@/components/WigRanges";
 import { site, gstPercent, whatsappLink } from "@/lib/site";
 import { formateCurrency } from "@/utils/formatCurrency";
 import { SUITABLE_FOR } from "@/lib/catalog";
+import JsonLd from "@/components/JsonLd";
+import { websiteData } from "@/lib/structuredData";
 
 // The home page and each category are pages worth finding in Google. Searches,
 // filters and sorting only rearrange the same products, so they point back to
@@ -112,6 +114,7 @@ export default async function Home({ searchParams }) {
 
   return (
     <main>
+      <JsonLd data={websiteData()} />
       <HeroBand
         title="Everything your wig needs."
         text="Shampoo, adhesives, caps and tools to keep your wig or hair patch looking natural. Order online, or visit the salon for advice and fitting."
