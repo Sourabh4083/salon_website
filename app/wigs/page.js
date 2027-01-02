@@ -20,7 +20,7 @@ export default function WigsPage() {
       <HeroBand
         title="Your wig shop in Raipur."
         text="Wigs for women and men, hair patches, toppers, bangs and extensions. Order online on WhatsApp, or try them at our shop."
-        photos={[wigRange("women").photos[1], wigRange("men").photos[0]]}
+        photos={[wigRange("women").sheetCrop, wigRange("men").sheetCrop]}
       >
         {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-light">Order on WhatsApp</a>}
       </HeroBand>
